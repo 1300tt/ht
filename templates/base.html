@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}独立电商平台{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="{{ url_for('index') }}" class="brand">MyShop</a>
+      <form method="get" action="{{ url_for('index') }}" class="search-form">
+        <input type="text" name="q" placeholder="搜索商品..." value="{{ request.args.get('q', '') }}" />
+      </form>
+      <nav>
+        <a href="{{ url_for('index') }}">首页</a>
+        <a href="{{ url_for('cart_view') }}">购物车({{ cart_count }})</a>
+        {% if current_user %}
+          <a href="{{ url_for('my_orders') }}">我的订单</a>
+          {% if current_user['is_admin'] %}
+            <a href="{{ url_for('admin_dashboard') }}">管理后台</a>
+          {% endif %}
+          <a href="{{ url_for('logout') }}">退出</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">登录</a>
+          <a href="{{ url_for('register') }}">注册</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap">
+          {% for category, message in messages %}
+            <div class="flash flash-{{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

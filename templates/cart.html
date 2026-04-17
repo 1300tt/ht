@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}购物车 - MyShop{% endblock %}
+{% block content %}
+<h1>购物车</h1>
+<form method="post" action="{{ url_for('cart_update') }}">
+  <table>
+    <thead><tr><th>商品</th><th>单价</th><th>数量</th><th>小计</th></tr></thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>{{ item.name }}</td>
+        <td>¥{{ '%.2f'|format(item.price) }}</td>
+        <td><input type="number" min="0" name="qty_{{ item.product_id }}" value="{{ item.quantity }}" /></td>
+        <td>¥{{ '%.2f'|format(item.subtotal) }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="4">购物车为空。</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="total">总计：¥{{ '%.2f'|format(total) }}</p>
+  <div class="actions">
+    <button class="btn" type="submit">更新购物车</button>
+    <a class="btn btn-primary" href="{{ url_for('checkout') }}">去结算</a>
+  </div>
+</form>
+{% endblock %}

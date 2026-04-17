@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}商品列表 - MyShop{% endblock %}
+{% block content %}
+  <h1>精选商品</h1>
+  {% if query %}<p>搜索关键词：<b>{{ query }}</b></p>{% endif %}
+  <section class="grid">
+    {% for p in products %}
+      <article class="card">
+        <img src="{{ p['image_url'] }}" alt="{{ p['name'] }}" />
+        <h3>{{ p['name'] }}</h3>
+        <p class="desc">{{ p['description'] }}</p>
+        <p class="price">¥{{ '%.2f'|format(p['price']) }}</p>
+        <p class="stock">库存：{{ p['stock'] }}</p>
+        <div class="actions">
+          <a class="btn" href="{{ url_for('product_detail', product_id=p['id']) }}">查看详情</a>
+          <form method="post" action="{{ url_for('cart_add', product_id=p['id']) }}">
+            <button class="btn btn-primary" type="submit">加入购物车</button>
+          </form>
+        </div>
+      </article>
+    {% else %}
+      <p>暂无商品。</p>
+    {% endfor %}
+  </section>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}结算 - MyShop{% endblock %}
+{% block content %}
+<h1>结算</h1>
+<p>订单总额：<b>¥{{ '%.2f'|format(total) }}</b></p>
+<form method="post" class="form">
+  <label>收货人<input type="text" name="shipping_name" required /></label>
+  <label>联系电话<input type="text" name="shipping_phone" required /></label>
+  <label>收货地址<textarea name="shipping_address" required></textarea></label>
+  <label>备注<textarea name="note"></textarea></label>
+  <button class="btn btn-primary" type="submit">提交订单并支付</button>
+</form>
+{% endblock %}
